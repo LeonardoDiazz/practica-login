@@ -10,5 +10,13 @@ export const users = [
     fullName: "Valeria Lagunas Carvajal",
     role: "user",
     password: "1234"
+
+  },
+  {
+    user: "user02",
+    fullName: "Luis Angel Castelar",
+    role: "user",
+    password: "0369"
+
   }
 ];
