@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { users } from "../data/users";
+import Input from "../components/Input";
+import Button from "../components/Button";
 
 const Login = ({ setAuthUser }) => {
   const [username, setUsername] = useState("");
@@ -18,24 +20,31 @@ const Login = ({ setAuthUser }) => {
   };
 
   return (
-<div className="login-container">
+  <div className="login-container">
   <h2>Login</h2>
 
-  <input
+  <Input
     type="text"
     placeholder="Usuario"
+    value={username}
     onChange={(e) => setUsername(e.target.value)}
   />
 
-  <input
+  <Input
     type="password"
     placeholder="Contraseña"
+    value={password}
     onChange={(e) => setPassword(e.target.value)}
   />
 
-  <button onClick={handleLogin}>
-    Entrar
-  </button>
+
+    <Button 
+  variant="primary"
+  text="Iniciar sesión"
+  type="submit"
+/>
+
+  <Button text="Iniciar sesión" onClick={handleLogin} />
 </div>
   );
 };

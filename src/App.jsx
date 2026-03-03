@@ -3,7 +3,6 @@ import { useState } from "react";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
-import Page404 from "./pages/Page404";
 import ProtectedRoutes from "./routes/ProtectedRoutes";
 
 function App() {
@@ -17,12 +16,15 @@ function App() {
         <Route
           path="/"
           element={
-            authUser ? <Navigate to="/dashboard" /> : <Login setAuthUser={setAuthUser} />
+            authUser
+              ? <Navigate to="/dashboard" />
+              : <Login setAuthUser={setAuthUser} />
           }
         />
 
         {/* Rutas protegidas */}
         <Route element={<ProtectedRoutes authUser={authUser} />}>
+
           <Route
             path="/dashboard"
             element={
@@ -31,9 +33,11 @@ function App() {
                 : <Profile authUser={authUser} setAuthUser={setAuthUser} />
             }
           />
+
         </Route>
 
-        <Route path="*" element={<Page404 />} />
+        <Route path="*" element={<div>404</div>} />
+
       </Routes>
     </BrowserRouter>
   );

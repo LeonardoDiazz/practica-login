@@ -12,7 +12,6 @@ body {
   background: linear-gradient(135deg, #667eea, #764ba2);
   display: flex;
   justify-content: center;
-  align-items: center;
 }
 
 /* LOGIN CARD */
@@ -25,6 +24,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  align-items: center;
 }
 
 .login-container h2 {
@@ -37,7 +37,7 @@ body {
 input {
   padding: 12px;
   border-radius: 10px;
-  border: 1px solid #ddd;
+  border: 1px solid #414141;
   font-size: 14px;
   transition: 0.3s ease;
 }
